@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Riqueza: Pará de Minas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals (Beige, Brown, Gold) -->
+    <!-- Application Structure Plan: A guided, thematic journey from foundational principles to actionable paths (Investor vs. Entrepreneur). The structure uses interactive cards for principles and togglable sections with charts for investment/business options. This non-linear exploration allows users to focus on their primary interest (investing or starting a business) while still understanding the core concepts and local economic context, which is more user-friendly than a linear report. -->
+    <!-- Visualization & Content Choices: 
+        - Economic Sectors -> Goal: Inform -> Viz: Donut Chart -> Interaction: Hover tooltips -> Justification: Quickly shows the dominance of the Services sector, contextualizing business opportunities -> Library: Chart.js.
+        - Investment Options -> Goal: Compare -> Viz: Bubble Chart (Risk/Liquidity/Potential) -> Interaction: Hover tooltips -> Justification: Provides a multi-dimensional comparison that's more insightful than a simple list or table -> Library: Chart.js.
+        - Business Ideas -> Goal: Compare -> Viz: Horizontal Bar Chart (Initial Investment) -> Interaction: Hover tooltips -> Justification: Offers a clear, immediate visual of the capital required for each venture -> Library: Chart.js.
+        - 7 Principles -> Goal: Organize/Inform -> Presentation: Interactive HTML cards -> Interaction: Click to reveal details -> Justification: Breaks down dense information into digestible, user-initiated chunks, improving engagement.
+        All choices support the designed structure by providing interactive, data-driven tools within the user's chosen path. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF5;
+            color: #4A4A4A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .principle-card-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .principle-card.active .principle-card-details {
+            max-height: 500px;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .principle-card.active .arrow-icon {
+            transform: rotate(180deg);
+        }
+        .arrow-icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .tab-btn.active {
+            background-color: #C1A36A;
+            color: #FFFFFF;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-[#C1A36A] text-white p-6 text-center shadow-md">
+        <h1 class="text-3xl md:text-4xl font-bold">Desvendando a Riqueza em Pará de Minas</h1>
+        <p class="mt-2 text-lg">Um guia interativo para investir R$10.000 com a sabedoria da Babilônia.</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="intro" class="text-center mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-[#8B6F4E] mb-4">O Potencial Econômico ao seu Alcance</h2>
+            <p class="max-w-3xl mx-auto text-lg mb-8">Pará de Minas possui uma economia vibrante e diversificada, criando um terreno fértil para seus investimentos e ideias. Explore os números que movem nossa cidade e descubra como você pode fazer parte desse crescimento.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-[#C1A36A]">
+                    <h3 class="text-xl font-semibold text-[#8B6F4E]">PIB Municipal</h3>
+                    <p class="text-3xl font-bold mt-2">R$ 4 Bilhões</p>
+                    <p class="text-sm text-gray-500 mt-1">Uma economia robusta e em expansão.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-[#C1A36A]">
+                    <h3 class="text-xl font-semibold text-[#8B6F4E]">PIB per Capita</h3>
+                    <p class="text-3xl font-bold mt-2">R$ 42,1 mil</p>
+                    <p class="text-sm text-gray-500 mt-1">Acima da média estadual.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-[#C1A36A]">
+                    <h3 class="text-xl font-semibold text-[#8B6F4E]">População</h3>
+                    <p class="text-3xl font-bold mt-2">~100 mil</p>
+                    <p class="text-sm text-gray-500 mt-1">Um mercado consumidor considerável.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="principles" class="mb-16">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-[#8B6F4E] mb-8">Os 7 Pilares da Riqueza</h2>
+            <p class="text-center max-w-3xl mx-auto text-lg mb-8">Baseado em "O Homem Mais Rico da Babilônia", estes são os princípios atemporais para construir seu patrimônio. Clique em cada um para saber mais.</p>
+            <div id="principles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            </div>
+        </section>
+
+        <section id="explore" class="bg-white p-6 md:p-8 rounded-lg shadow-xl mb-16">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-[#8B6F4E] mb-4">Escolha seu Caminho para a Prosperidade</h2>
+            <p class="text-center max-w-3xl mx-auto text-lg mb-8">Com R$10.000, você pode começar como um investidor, fazendo seu dinheiro render, ou como um empreendedor, criando seu próprio negócio. Qual caminho você quer explorar primeiro?</p>
+            <div class="flex justify-center mb-8 space-x-4">
+                <button id="btn-investor" class="tab-btn active text-lg font-semibold py-3 px-8 rounded-full shadow-md transition-transform transform hover:scale-105">Quero Investir</button>
+                <button id="btn-entrepreneur" class="tab-btn text-lg font-semibold py-3 px-8 rounded-full bg-gray-200 text-gray-700 shadow-md transition-transform transform hover:scale-105">Quero Empreender</button>
+            </div>
+
+            <div id="investor-content" class="tab-content active">
+                <div class="text-center mb-8">
+                    <h3 class="text-xl md:text-2xl font-bold text-[#8B6F4E]">O Caminho do Investidor</h3>
+                    <p class="max-w-2xl mx-auto mt-2">Fazer seu dinheiro trabalhar para você é a essência da riqueza. O gráfico abaixo compara as opções de investimento financeiro por risco e liquidez. Passe o mouse sobre as bolhas para ver os detalhes e explore as opções abaixo.</p>
+                </div>
+                <div class="chart-container mb-8">
+                    <canvas id="investorChart"></canvas>
+                </div>
+                <div id="investor-cards" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            </div>
+
+            <div id="entrepreneur-content" class="tab-content">
+                <div class="text-center mb-8">
+                    <h3 class="text-xl md:text-2xl font-bold text-[#8B6F4E]">O Caminho do Empreendedor</h3>
+                    <p class="max-w-2xl mx-auto mt-2">Criar seu próprio negócio é uma forma poderosa de multiplicar seus rendimentos. O gráfico mostra o investimento inicial estimado para ideias de negócio em Pará de Minas. Explore as opções e encontre a que mais combina com você.</p>
+                </div>
+                <div class="chart-container mb-8">
+                    <canvas id="entrepreneurChart"></canvas>
+                </div>
+                <div id="entrepreneur-cards" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            </div>
+        </section>
+
+        <section id="context" class="mb-16">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-[#8B6F4E] mb-4">Oportunidades na Economia Local</h2>
+             <p class="text-center max-w-3xl mx-auto text-lg mb-8">A diversificação econômica de Pará de Minas é um dos seus maiores trunfos. O setor de Serviços lidera, abrindo um leque de oportunidades para novos negócios. Veja como a economia da cidade se divide e identifique onde sua ideia pode se encaixar.</p>
+            <div class="chart-container">
+                <canvas id="pibChart"></canvas>
+            </div>
+        </section>
+
+        <section id="support" class="bg-white p-6 md:p-8 rounded-lg shadow-xl">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-[#8B6F4E] mb-8">Busque Apoio e Continue Crescendo</h2>
+            <p class="text-center max-w-3xl mx-auto text-lg mb-8">A jornada para a riqueza é contínua. Felizmente, Pará de Minas oferece recursos valiosos para te apoiar. Não hesite em buscar orientação para proteger e multiplicar seu patrimônio.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="text-center p-6 bg-gray-50 rounded-lg">
+                    <h3 class="text-xl font-bold text-[#8B6F4E]">Sebrae Minas</h3>
+                    <p class="mt-2">Um pilar para empreendedores. Oferece consultorias, treinamentos e planejamento para seu negócio decolar com segurança.</p>
+                    <p class="mt-4 font-semibold">📍 Rua Francisco Sales, 148, Centro</p>
+                    <p class="mt-1 font-semibold">📞 0800 570 0800</p>
+                    <a href="#" class="inline-block mt-4 bg-[#C1A36A] text-white font-bold py-2 px-4 rounded-lg hover:bg-[#a98c56] transition-colors">Saiba Mais</a>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-lg">
+                    <h3 class="text-xl font-bold text-[#8B6F4E]">Sicoob Credirural</h3>
+                    <p class="mt-2">Sua aliada em investimentos e educação financeira. Oferece produtos como RDCs e LCAs, além de clínicas financeiras para cooperados.</p>
+                    <p class="mt-4 font-semibold">📍 Diversas agências na cidade</p>
+                    <p class="mt-1 font-semibold">🎓 Universidade Sicoob</p>
+                    <a href="#" class="inline-block mt-4 bg-[#C1A36A] text-white font-bold py-2 px-4 rounded-lg hover:bg-[#a98c56] transition-colors">Conheça</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#4A4A4A] text-white text-center p-4 mt-8">
+        <p>&copy; 2025 Guia de Riqueza: Pará de Minas. Construa seu futuro hoje.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            const principlesData = [
+                { title: "1. Poupe 10% de tudo que ganhar", description: "O mandamento fundamental. Reserve uma parte de cada receita para si mesmo antes de qualquer outro gasto. A consistência é a chave para criar a base do seu capital.", icon: "💰" },
+                { title: "2. Controle seus gastos", description: "Viva abaixo de suas posses. Crie um orçamento, distinga necessidades de desejos e libere mais capital para poupança e investimento.", icon: "📊" },
+                { title: "3. Multiplique seus rendimentos", description: "Faça seu dinheiro trabalhar para você. Invista o capital poupado para gerar mais dinheiro, criando um fluxo de renda passiva.", icon: "📈" },
+                { title: "4. Proteja seu tesouro contra a perda", description: "Invista com sabedoria. Diversifique, evite riscos desnecessários e pesquise bem antes de agir. A segurança do capital é prioridade.", icon: "🛡️" },
+                { title: "5. Faça do lar um investimento lucrativo", description: "Seu lar pode ser uma fonte de valor. Pequenas melhorias podem valorizar o imóvel ou otimizar espaços para gerar renda extra.", icon: "🏠" },
+                { title: "6. Assegure uma renda para o futuro", description: "Planeje a longo prazo. Construa um patrimônio que garanta sua segurança financeira na aposentadoria e contra imprevistos.", icon: "⏳" },
+                { title: "7. Aumente sua capacidade de ganhar", description: "Invista em você. Aprimore suas habilidades e conhecimentos para aumentar seu potencial de renda e, consequentemente, sua capacidade de investir.", icon: "🧠" }
+            ];
+
+            const investorData = {
+                chartData: {
+                    datasets: [
+                        { label: 'Tesouro Selic', data: [{ x: 1, y: 9, r: 10 }], backgroundColor: 'rgba(75, 192, 192, 0.7)' },
+                        { label: 'CDB (Liq. Diária)', data: [{ x: 2, y: 9, r: 10 }], backgroundColor: 'rgba(54, 162, 235, 0.7)' },
+                        { label: 'LCA/RDC', data: [{ x: 3, y: 5, r: 12 }], backgroundColor: 'rgba(255, 206, 86, 0.7)' },
+                        { label: 'Fundos Imobiliários (FIIs)', data: [{ x: 6, y: 6, r: 15 }], backgroundColor: 'rgba(255, 99, 132, 0.7)' },
+                        { label: 'Ações', data: [{ x: 9, y: 8, r: 18 }], backgroundColor: 'rgba(153, 102, 255, 0.7)' }
+                    ]
+                },
+                cards: [
+                    { title: "Tesouro Direto (Selic)", description: "O investimento mais seguro do país, ideal para sua reserva de emergência. Rende conforme a taxa básica de juros e tem liquidez diária.", risk: "Baixíssimo", liquidity: "Altíssima" },
+                    { title: "CDBs e RDCs", description: "Títulos de bancos ou cooperativas. Boas opções para reserva de emergência (com liquidez diária) ou para médio prazo. Protegidos pelo FGC/FGCoop.", risk: "Baixo", liquidity: "Alta a Média" },
+                    { title: "LCAs", description: "Letras de Crédito do Agronegócio. Semelhantes aos CDBs, mas isentas de Imposto de Renda para pessoa física, o que aumenta seu retorno líquido.", risk: "Baixo", liquidity: "Média" },
+                    { title: "Fundos Imobiliários (FIIs)", description: "Permitem investir em imóveis com pouco dinheiro e receber aluguéis mensais, geralmente isentos de IR. Uma ótima forma de gerar renda passiva.", risk: "Médio", liquidity: "Média" }
+                ]
+            };
+
+            const entrepreneurData = {
+                chartData: {
+                    labels: ['Microfranquia Acqio', 'Consultoria Mkt Digital', 'Delivery Especializado', 'Marido de Aluguel', 'Comércio de Nicho', 'Pequena Produção Rural'],
+                    datasets: [{
+                        label: 'Investimento Inicial (R$)',
+                        data: [7900, 5000, 8000, 7000, 10000, 10000],
+                        backgroundColor: ['#C1A36A', '#8B6F4E', '#D4C3A3', '#A98C56', '#EAE0C9', '#735B3D'],
+                        borderColor: '#FFFFFF',
+                        borderWidth: 1
+                    }]
+                },
+                cards: [
+                    { title: "Microfranquia Acqio", description: "Modelo de negócio testado em soluções de pagamento. Baixo risco inicial com suporte da franqueadora. Investimento a partir de R$7.900." },
+                    { title: "Consultoria de Marketing Digital", description: "Alta demanda e baixo custo inicial. Atenda o comércio local de Pará de Minas, que é forte e diversificado, operando de casa." },
+                    { title: "Serviço de Delivery Especializado", description: "O mercado de delivery já existe. Encontre um nicho (comida saudável, doces artesanais) e atenda a uma demanda específica com baixo investimento." },
+                    { title: "Marido de Aluguel / Reparos", description: "Demanda constante por manutenção residencial. Alugue equipamentos maiores na cidade para reduzir o custo inicial e foque em ferramentas básicas." }
+                ]
+            };
+
+            const pibData = {
+                labels: ['Serviços', 'Indústria', 'Adm. Pública', 'Agronegócio'],
+                datasets: [{
+                    data: [49, 33.5, 13.7, 3.8],
+                    backgroundColor: ['#C1A36A', '#8B6F4E', '#D4C3A3', '#A98C56'],
+                    hoverOffset: 4
+                }]
+            };
+
+            const principlesGrid = document.getElementById('principles-grid');
+            principlesData.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'principle-card bg-white p-4 rounded-lg shadow-md cursor-pointer transition-shadow hover:shadow-xl';
+                card.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">${p.icon}</span>
+                            <h3 class="font-semibold text-md">${p.title}</h3>
+                        </div>
+                        <span class="arrow-icon text-2xl text-[#C1A36A]">↓</span>
+                    </div>
+                    <div class="principle-card-details text-gray-600">
+                        <p>${p.description}</p>
+                    </div>
+                `;
+                principlesGrid.appendChild(card);
+            });
+
+            document.querySelectorAll('.principle-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    card.classList.toggle('active');
+                });
+            });
+
+            const investorCardsContainer = document.getElementById('investor-cards');
+            investorData.cards.forEach(card => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'bg-gray-50 p-6 rounded-lg shadow';
+                cardEl.innerHTML = `
+                    <h4 class="font-bold text-lg text-[#8B6F4E]">${card.title}</h4>
+                    <p class="mt-2">${card.description}</p>
+                    <div class="flex justify-between mt-4 text-sm">
+                        <span>Risco: <span class="font-semibold">${card.risk}</span></span>
+                        <span>Liquidez: <span class="font-semibold">${card.liquidity}</span></span>
+                    </div>
+                `;
+                investorCardsContainer.appendChild(cardEl);
+            });
+
+            const entrepreneurCardsContainer = document.getElementById('entrepreneur-cards');
+            entrepreneurData.cards.forEach(card => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'bg-gray-50 p-6 rounded-lg shadow';
+                cardEl.innerHTML = `
+                    <h4 class="font-bold text-lg text-[#8B6F4E]">${card.title}</h4>
+                    <p class="mt-2">${card.description}</p>
+                `;
+                entrepreneurCardsContainer.appendChild(cardEl);
+            });
+
+            const ctxPib = document.getElementById('pibChart').getContext('2d');
+            new Chart(ctxPib, {
+                type: 'doughnut',
+                data: pibData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top' },
+                        title: { display: true, text: 'Composição do PIB de Pará de Minas' }
+                    }
+                }
+            });
+
+            const ctxInvestor = document.getElementById('investorChart').getContext('2d');
+            new Chart(ctxInvestor, {
+                type: 'bubble',
+                data: investorData.chartData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'Nível de Risco percebido →' } },
+                        y: { title: { display: true, text: 'Facilidade de Resgate (Liquidez) →' } }
+                    },
+                    plugins: {
+                        legend: { display: true },
+                        title: { display: true, text: 'Risco vs. Liquidez dos Investimentos' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: (Risco: ${context.parsed.x}, Liquidez: ${context.parsed.y})`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            const ctxEntrepreneur = document.getElementById('entrepreneurChart').getContext('2d');
+            new Chart(ctxEntrepreneur, {
+                type: 'bar',
+                data: entrepreneurData.chartData,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { beginAtZero: true, title: { display: true, text: 'Valor (R$)' } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: 'Investimento Inicial Estimado por Negócio' },
+                        tooltip: {
+                             callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.x !== null) {
+                                        label += new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(context.parsed.x);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const btnInvestor = document.getElementById('btn-investor');
+            const btnEntrepreneur = document.getElementById('btn-entrepreneur');
+            const investorContent = document.getElementById('investor-content');
+            const entrepreneurContent = document.getElementById('entrepreneur-content');
+
+            btnInvestor.addEventListener('click', () => {
+                btnInvestor.classList.add('active');
+                btnEntrepreneur.classList.remove('active');
+                investorContent.classList.add('active');
+                entrepreneurContent.classList.remove('active');
+            });
+
+            btnEntrepreneur.addEventListener('click', () => {
+                btnEntrepreneur.classList.add('active');
+                btnInvestor.classList.remove('active');
+                entrepreneurContent.classList.add('active');
+                investorContent.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

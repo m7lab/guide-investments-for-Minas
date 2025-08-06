@@ -1,0 +1,83 @@
+Guia de Riqueza: Pará de Minas
+Um guia interativo e prático para aplicar os princípios de "O Homem Mais Rico da Babilônia" com um capital inicial de R$10.000, focado nas oportunidades de investimento e empreendedorismo em Pará de Minas, Minas Gerais.
+
+🚀 Visão Geral do Projeto
+Este projeto é uma aplicação web de página única (SPA) desenvolvida para ajudar indivíduos a explorar e entender as oportunidades financeiras em Pará de Minas, utilizando a sabedoria atemporal do livro "O Homem Mais Rico da Babilônia". A aplicação oferece uma experiência interativa, permitindo aos usuários navegar entre princípios financeiros, opções de investimento e ideias de negócios locais, tudo isso contextualizado com dados econômicos da cidade.
+
+✨ Funcionalidades Principais
+Introdução Dinâmica: Apresenta dados econômicos chave de Pará de Minas (PIB, PIB per Capita, População) de forma visualmente atraente.
+
+Os 7 Pilares da Riqueza: Seção interativa com cards clicáveis que revelam a descrição detalhada de cada um dos sete princípios de "O Homem Mais Rico da Babilônia".
+
+Caminhos para a Prosperidade: Permite ao usuário alternar entre duas seções principais:
+
+Caminho do Investidor: Apresenta um gráfico de bolhas interativo (Chart.js) comparando opções de investimento financeiro (Tesouro Selic, CDB, LCA/RDC, FIIs, Ações) por risco e liquidez. Inclui cards detalhados sobre cada tipo de investimento.
+
+Caminho do Empreendedor: Exibe um gráfico de barras horizontal (Chart.js) com o investimento inicial estimado para diversas ideias de negócios e microfranquias em Pará de Minas. Acompanha cards com descrições das oportunidades.
+
+Oportunidades na Economia Local: Um gráfico de rosca (Chart.js) que ilustra a composição do PIB de Pará de Minas por setor (Serviços, Indústria, Adm. Pública, Agronegócio), destacando as áreas de maior potencial.
+
+Busque Apoio e Continue Crescendo: Informações e contatos de instituições locais como Sebrae Minas e Sicoob Credirural, que oferecem suporte e educação financeira.
+
+Design Responsivo: O layout se adapta perfeitamente a diferentes tamanhos de tela (desktop, tablet, mobile) usando Tailwind CSS.
+
+🛠️ Tecnologias Utilizadas
+HTML5: Estrutura base da aplicação.
+
+Tailwind CSS: Framework CSS para estilização e responsividade. Carregado via CDN.
+
+JavaScript (Vanilla JS): Lógica interativa, manipulação do DOM e gerenciamento de estado da aplicação.
+
+Chart.js: Biblioteca JavaScript para criação de gráficos dinâmicos e interativos (Doughnut Chart, Bubble Chart, Bar Chart). Carregado via CDN.
+
+Google Fonts (Inter): Para uma tipografia moderna e legível.
+
+⚙️ Como Usar/Rodar o Projeto
+Este projeto é uma aplicação de página única e não requer configuração de servidor ou dependências complexas.
+
+Clone o Repositório:
+
+git clone https://github.com/seu-usuario/guia-riqueza-paraminas.git
+
+Navegue até o Diretório:
+
+cd guia-riqueza-paraminas
+
+Abra o Arquivo index.html:
+Simplesmente abra o arquivo index.html em seu navegador web preferido (Chrome, Firefox, Edge, Safari, etc.).
+
+A aplicação será carregada diretamente no navegador, pronta para ser explorada.
+
+🏗️ Estrutura do Projeto
+O projeto consiste em um único arquivo index.html que contém toda a estrutura HTML, estilização CSS (via Tailwind CDN e um bloco <style> interno) e lógica JavaScript.
+
+.
+├── index.html
+└── README.md
+
+index.html: Contém todo o código da aplicação, incluindo as seções de conteúdo, os gráficos e a lógica JavaScript para a interatividade.
+
+🤝 Contribuições
+Contribuições são bem-vindas! Se você tiver sugestões para melhorar o guia, adicionar mais dados ou aprimorar a interface, sinta-se à vontade para:
+
+Fazer um fork do repositório.
+
+Criar uma nova branch (git checkout -b feature/sua-feature).
+
+Fazer suas alterações.
+
+Fazer um commit de suas alterações (git commit -m 'Adiciona nova funcionalidade').
+
+Fazer um push para a branch (git push origin feature/sua-feature).
+
+Abrir um Pull Request.
+
+📄 Licença
+Este projeto está licenciado sob a Licença MIT. Veja o arquivo LICENSE para mais detalhes.
+
+📧 Contato
+Se tiver alguma dúvida ou sugestão, entre em contato:
+
+Seu Nome/Usuário do GitHub: Seu Usuário do GitHub
+
+Seu Email: mateusfilippe7@gmail.com
